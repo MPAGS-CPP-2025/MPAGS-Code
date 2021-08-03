@@ -1,6 +1,8 @@
 #ifndef MPAGSCIPHER_CAESARCIPHER_HPP
 #define MPAGSCIPHER_CAESARCIPHER_HPP
 
+#include "CipherMode.hpp"
+
 #include <cstddef>
 #include <string>
 #include <vector>
@@ -38,7 +40,7 @@ class CaesarCipher {
      * \return The result of applying the cipher to the input text
      */
     std::string applyCipher(const std::string& inputText,
-                            const bool encrypt) const;
+                            const CipherMode cipherMode) const;
 
   private:
     /// The alphabet - used to determine the cipher character given the plain character and the key

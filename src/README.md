@@ -104,6 +104,7 @@ file supplied with the `-o` option.
     ├── MPAGSCipher                 Subdirectory for MPAGSCipher library code
     │   ├── CaesarCipher.cpp
     │   ├── CaesarCipher.hpp
+    │   ├── CipherMode.hpp
     │   ├── ProcessCommandLine.cpp
     │   ├── ProcessCommandLine.hpp
     │   ├── RunCaesarCipher.cpp
