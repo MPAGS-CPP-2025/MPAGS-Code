@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <string>
+#include <vector>
 
 /**
  * \file CaesarCipher.hpp
@@ -28,6 +29,25 @@ class CaesarCipher {
      * \param key The string to convert into the key to be used in the cipher
      */
     explicit CaesarCipher(const std::string& key);
+
+    /**
+     * \brief Apply the cipher to the provided text
+     *
+     * \param inputText The text to encrypt or decrypt
+     * \param cipherMode Whether to encrypt or decrypt the input text
+     * \return The result of applying the cipher to the input text
+     */
+    std::string applyCipher(const std::string& inputText,
+                            const bool encrypt) const;
+
+  private:
+    /// The alphabet - used to determine the cipher character given the plain character and the key
+    const std::vector<char> alphabet_{
+        'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+        'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
+
+    /// The size of the alphabet
+    const std::size_t alphabetSize_{alphabet_.size()};
 
     /// The cipher key, essentially a constant shift to be applied
     std::size_t key_{0};
