@@ -102,6 +102,8 @@ file supplied with the `-o` option.
     │   └── Doxyfile.in
     ├── LICENSE                     License file, in our case MIT
     ├── MPAGSCipher                 Subdirectory for MPAGSCipher library code
+    │   ├── CaesarCipher.cpp
+    │   ├── CaesarCipher.hpp
     │   ├── ProcessCommandLine.cpp
     │   ├── ProcessCommandLine.hpp
     │   ├── RunCaesarCipher.cpp
