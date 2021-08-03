@@ -2,6 +2,7 @@
 #define MPAGSCIPHER_CAESARCIPHER_HPP
 
 #include <cstddef>
+#include <string>
 
 /**
  * \file CaesarCipher.hpp
@@ -17,9 +18,16 @@ class CaesarCipher {
     /**
      * \brief Create a new CaesarCipher with the given key
      *
-     * \param key the key to use in the cipher
+     * \param key The key to use in the cipher
      */
-    CaesarCipher(const std::size_t key);
+    explicit CaesarCipher(const std::size_t key);
+
+    /**
+     * \brief Create a new CaesarCipher, converting the given string into the key
+     *
+     * \param key The string to convert into the key to be used in the cipher
+     */
+    explicit CaesarCipher(const std::string& key);
 
     /// The cipher key, essentially a constant shift to be applied
     std::size_t key_{0};
