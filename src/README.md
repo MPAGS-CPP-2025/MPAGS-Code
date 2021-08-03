@@ -107,8 +107,6 @@ file supplied with the `-o` option.
     │   ├── CipherMode.hpp
     │   ├── ProcessCommandLine.cpp
     │   ├── ProcessCommandLine.hpp
-    │   ├── RunCaesarCipher.cpp
-    │   ├── RunCaesarCipher.hpp
     │   ├── TransformChar.cpp
     │   └── TransformChar.hpp
     ├── README.md                   This file, describes the project
