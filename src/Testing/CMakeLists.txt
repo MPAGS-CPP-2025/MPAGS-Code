@@ -38,3 +38,8 @@ add_test(NAME test-hello COMMAND testHello)
 add_executable(testGTest testGTest.cpp)
 target_link_libraries(testGTest PRIVATE GTest::gtest_main)
 add_test(NAME test-gtest COMMAND testGTest)
+
+# Test TransformChar
+add_executable(testTransformChar testTransformChar.cpp)
+target_link_libraries(testTransformChar PRIVATE GTest::gtest_main MPAGSCipher)
+add_test(NAME test-transformchar COMMAND testTransformChar)
