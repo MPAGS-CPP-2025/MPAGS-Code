@@ -23,6 +23,10 @@ add_subdirectory(MPAGSCipher)
 # - Add the Documentation subdirectory to the build
 add_subdirectory(Documentation)
 
+# - Enable testing and add the Testing subdirectory to the build
+enable_testing()
+add_subdirectory(Testing)
+
 # - Declare the build of mpags-cipher main program
 #   and link it to the MPAGSCipher library
 add_executable(mpags-cipher mpags-cipher.cpp)
