@@ -139,3 +139,13 @@ TEST(CommandLine, CipherTypePlayfair)
     EXPECT_TRUE(res);
     EXPECT_EQ(settings.cipherType, CipherType::Playfair);
 }
+
+TEST(CommandLine, CipherTypeVigenere)
+{
+    ProgramSettings settings;
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-c", "vigenere"};
+    const bool res{processCommandLine(cmdLine, settings)};
+
+    EXPECT_TRUE(res);
+    EXPECT_EQ(settings.cipherType, CipherType::Vigenere);
+}
