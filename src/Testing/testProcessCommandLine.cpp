@@ -95,9 +95,47 @@ TEST(CommandLine, OutputFileDeclared)
 {
     ProgramSettings settings;
     const std::vector<std::string> cmdLine = {"mpags-cipher", "-o",
-                                               "output.txt"};
+                                              "output.txt"};
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_TRUE(res);
     EXPECT_EQ(settings.outputFile, "output.txt");
+}
+
+TEST(CommandLine, CipherTypeWithoutArg)
+{
+    ProgramSettings settings;
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-c"};
+    const bool res{processCommandLine(cmdLine, settings)};
+
+    EXPECT_FALSE(res);
+}
+
+TEST(CommandLine, CipherTypeUnknown)
+{
+    ProgramSettings settings;
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-c", "rubbish"};
+    const bool res{processCommandLine(cmdLine, settings)};
+
+    EXPECT_FALSE(res);
+}
+
+TEST(CommandLine, CipherTypeCaesar)
+{
+    ProgramSettings settings;
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-c", "caesar"};
+    const bool res{processCommandLine(cmdLine, settings)};
+
+    EXPECT_TRUE(res);
+    EXPECT_EQ(settings.cipherType, CipherType::Caesar);
+}
+
+TEST(CommandLine, CipherTypePlayfair)
+{
+    ProgramSettings settings;
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-c", "playfair"};
+    const bool res{processCommandLine(cmdLine, settings)};
+
+    EXPECT_TRUE(res);
+    EXPECT_EQ(settings.cipherType, CipherType::Playfair);
 }
