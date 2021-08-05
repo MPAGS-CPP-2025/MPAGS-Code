@@ -40,6 +40,8 @@ class CaesarCipher : public Cipher {
     /**
      * \brief Apply the cipher to the provided text
      *
+     * This version copies the input string
+     *
      * \param inputText The text to encrypt or decrypt
      * \param cipherMode Whether to encrypt or decrypt the input text
      * \return The result of applying the cipher to the input text
@@ -48,13 +50,51 @@ class CaesarCipher : public Cipher {
                             const CipherMode cipherMode) const override;
 
     /**
+     * \brief Apply the cipher to the provided text
+     *
+     * This version moves the input string
+     *
+     * \param inputText The text to encrypt or decrypt
+     * \param cipherMode Whether to encrypt or decrypt the input text
+     * \return The result of applying the cipher to the input text
+     */
+    std::string applyCipher(std::string&& inputText,
+                            const CipherMode cipherMode) const override;
+
+    /**
+     * \brief Apply the cipher to the provided single character
+     *
+     * \param inputChar The character to encrypt or decrypt
+     * \param cipherMode Whether to encrypt or decrypt the input
+     * \return The result of applying the cipher to the input
+     */
+    char applyCipher(const char inputChar, const CipherMode cipherMode) const;
+
+    /**
      * \brief Determine the type of cipher algorithm
      *
-     * \return the cipher type
+     * \return The cipher type
      */
     CipherType type() const override { return CipherType::Caesar; }
 
   private:
+    /**
+     * \brief The common implementation for the std::string applyCipher overloads
+     *
+     * \param [in,out] inputText The text to encrypt or decrypt
+     * \param [in] cipherMode Whether to encrypt or decrypt the input text
+     */
+    void applyCipherImpl(std::string& inputText,
+                         const CipherMode cipherMode) const;
+
+    /**
+     * \brief The common implementation for all applyCipher overloads
+     *
+     * \param [in] inputChar The character to encrypt or decrypt
+     * \param [in] shift The shift to apply to encrypt/decrypt the character
+     */
+    char shiftedChar(const char inputChar, const std::size_t shift) const;
+
     /// The cipher key, essentially a constant shift to be applied
     std::size_t key_{0};
 };
