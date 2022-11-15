@@ -151,3 +151,57 @@ TEST(CommandLine, CipherTypeVigenere)
     EXPECT_EQ(settings.cipherType.size(), 1);
     EXPECT_EQ(settings.cipherType[0], CipherType::Vigenere);
 }
+
+TEST(CommandLine, MultiCipherWithoutArg)
+{
+    ProgramSettings settings;
+    const std::vector<std::string> cmdLine{"mpags-cipher", "--multi-cipher"};
+    const bool res{processCommandLine(cmdLine, settings)};
+
+    EXPECT_FALSE(res);
+}
+
+TEST(CommandLine, MultiCipherInvalidArg)
+{
+    ProgramSettings settings;
+    const std::vector<std::string> cmdLine{"mpags-cipher", "--multi-cipher",
+                                           "a"};
+    const bool res{processCommandLine(cmdLine, settings)};
+
+    EXPECT_FALSE(res);
+}
+
+TEST(CommandLine, MultiCipherMismatchedArgs)
+{
+    ProgramSettings settings;
+    const std::vector<std::string> cmdLine{
+        "mpags-cipher", "--multi-cipher", "2", "-c", "caesar", "-k", "23"};
+    const bool res{processCommandLine(cmdLine, settings)};
+
+    EXPECT_FALSE(res);
+}
+
+TEST(CommandLine, MultiCipherMatchedArgs)
+{
+    ProgramSettings settings;
+    const std::vector<std::string> cmdLine{"mpags-cipher",
+                                           "--multi-cipher",
+                                           "2",
+                                           "-c",
+                                           "caesar",
+                                           "-k",
+                                           "23",
+                                           "-c",
+                                           "playfair",
+                                           "-k",
+                                           "playfairexample"};
+    const bool res{processCommandLine(cmdLine, settings)};
+
+    EXPECT_TRUE(res);
+    EXPECT_EQ(settings.cipherType.size(), 2);
+    EXPECT_EQ(settings.cipherType[0], CipherType::Caesar);
+    EXPECT_EQ(settings.cipherType[1], CipherType::Playfair);
+    EXPECT_EQ(settings.cipherKey.size(), 2);
+    EXPECT_EQ(settings.cipherKey[0], "23");
+    EXPECT_EQ(settings.cipherKey[1], "playfairexample");
+}
