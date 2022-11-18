@@ -91,20 +91,20 @@ int main(int argc, char* argv[])
 
     std::string outputText;
 
-    switch (settings.cipherType) {
+    switch (settings.cipherType[0]) {
         case CipherType::Caesar: {
             // Run the Caesar cipher (using the specified key and encrypt/decrypt flag) on the input text
-            CaesarCipher cipher{settings.cipherKey};
+            CaesarCipher cipher{settings.cipherKey[0]};
             outputText = cipher.applyCipher(inputText, settings.cipherMode);
             break;
         }
         case CipherType::Playfair: {
-            PlayfairCipher cipher{settings.cipherKey};
+            PlayfairCipher cipher{settings.cipherKey[0]};
             outputText = cipher.applyCipher(inputText, settings.cipherMode);
             break;
         }
         case CipherType::Vigenere: {
-            VigenereCipher cipher{settings.cipherKey};
+            VigenereCipher cipher{settings.cipherKey[0]};
             outputText = cipher.applyCipher(inputText, settings.cipherMode);
             break;
         }

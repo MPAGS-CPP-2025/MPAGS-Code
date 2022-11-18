@@ -46,7 +46,7 @@ TEST(CommandLine, DecryptModeActivated)
 TEST(CommandLine, KeyEnteredWithoutSpecification)
 {
     ProgramSettings settings;
-    const std::vector<std::string> cmdLine = {"mpags-cipher", "-k"};
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-k"};
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_FALSE(res);
@@ -55,17 +55,18 @@ TEST(CommandLine, KeyEnteredWithoutSpecification)
 TEST(CommandLine, KeyEnteredAndSpecified)
 {
     ProgramSettings settings;
-    const std::vector<std::string> cmdLine = {"mpags-cipher", "-k", "4"};
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-k", "4"};
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_TRUE(res);
-    EXPECT_EQ(settings.cipherKey, "4");
+    EXPECT_EQ(settings.cipherKey.size(), 1);
+    EXPECT_EQ(settings.cipherKey[0], "4");
 }
 
 TEST(CommandLine, InputFileWithoutArg)
 {
     ProgramSettings settings;
-    const std::vector<std::string> cmdLine = {"mpags-cipher", "-i"};
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-i"};
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_FALSE(res);
@@ -74,8 +75,7 @@ TEST(CommandLine, InputFileWithoutArg)
 TEST(CommandLine, InputFileDeclared)
 {
     ProgramSettings settings;
-    const std::vector<std::string> cmdLine = {"mpags-cipher", "-i",
-                                              "input.txt"};
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-i", "input.txt"};
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_TRUE(res);
@@ -85,7 +85,7 @@ TEST(CommandLine, InputFileDeclared)
 TEST(CommandLine, OutputFileWithoutArg)
 {
     ProgramSettings settings;
-    const std::vector<std::string> cmdLine = {"mpags-cipher", "-o"};
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-o"};
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_FALSE(res);
@@ -94,8 +94,7 @@ TEST(CommandLine, OutputFileWithoutArg)
 TEST(CommandLine, OutputFileDeclared)
 {
     ProgramSettings settings;
-    const std::vector<std::string> cmdLine = {"mpags-cipher", "-o",
-                                              "output.txt"};
+    const std::vector<std::string> cmdLine{"mpags-cipher", "-o", "output.txt"};
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_TRUE(res);
@@ -127,7 +126,8 @@ TEST(CommandLine, CipherTypeCaesar)
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_TRUE(res);
-    EXPECT_EQ(settings.cipherType, CipherType::Caesar);
+    EXPECT_EQ(settings.cipherType.size(), 1);
+    EXPECT_EQ(settings.cipherType[0], CipherType::Caesar);
 }
 
 TEST(CommandLine, CipherTypePlayfair)
@@ -137,7 +137,8 @@ TEST(CommandLine, CipherTypePlayfair)
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_TRUE(res);
-    EXPECT_EQ(settings.cipherType, CipherType::Playfair);
+    EXPECT_EQ(settings.cipherType.size(), 1);
+    EXPECT_EQ(settings.cipherType[0], CipherType::Playfair);
 }
 
 TEST(CommandLine, CipherTypeVigenere)
@@ -147,5 +148,6 @@ TEST(CommandLine, CipherTypeVigenere)
     const bool res{processCommandLine(cmdLine, settings)};
 
     EXPECT_TRUE(res);
-    EXPECT_EQ(settings.cipherType, CipherType::Vigenere);
+    EXPECT_EQ(settings.cipherType.size(), 1);
+    EXPECT_EQ(settings.cipherType[0], CipherType::Vigenere);
 }
