@@ -21,3 +21,6 @@ jobs:
 
       - name: Run the build
         run: docker run -v $PWD:/workspace --rm mpags-cpp:$(date +%Y.%m.%d) cmake --build /workspace/build
+
+      - name: Run unit tests
+        run: docker run -v $PWD:/workspace --rm -w /workspace/build mpags-cpp:$(date +%Y.%m.%d) ctest
