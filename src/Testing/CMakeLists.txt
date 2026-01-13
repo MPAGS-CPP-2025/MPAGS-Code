@@ -33,3 +33,8 @@ FetchContent_MakeAvailable(googletest)
 # Most basic test
 add_executable(testHello testHello.cpp)
 add_test(NAME test-hello COMMAND testHello)
+
+# First GTest-based test
+add_executable(testGTest testGTest.cpp)
+target_link_libraries(testGTest PRIVATE GTest::gtest_main)
+add_test(NAME test-gtest COMMAND testGTest)
