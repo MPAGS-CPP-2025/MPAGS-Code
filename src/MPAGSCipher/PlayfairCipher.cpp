@@ -68,10 +68,40 @@ std::string PlayfairCipher::applyCipher(const std::string& inputText,
     std::string outputText{inputText};
 
     // Change J -> I
+    std::transform(std::begin(outputText), std::end(outputText),
+                   std::begin(outputText),
+                   [](char c) { return (c == 'J') ? 'I' : c; });
 
-    // Find repeated characters and add an X (or a Q for repeated X's)
+    // Find repeated characters (but only when they occur within a bigram)
+    // and add an X (or a Q for repeated X's) between them
+    std::string tmpText{""};
+    // Reserve space to hold the size of the input text plus a bit of headroom
+    tmpText.reserve(outputText.size() * 1.1);
+    for (std::size_t i{0}; i < outputText.size(); i += 2) {
+        // Always add the first of the bigram
+        tmpText += outputText[i];
+        if (i + 1 == outputText.size()) {
+            // If this was the last character then we've ended up with an odd-length input
+            // so add Z to the end (or X if the last character is a Z)
+            tmpText += (outputText[i] == 'Z') ? 'X' : 'Z';
+            // then explicitly break out of the loop since we've finished
+            break;
+        } else if (outputText[i] != outputText[i + 1]) {
+            // If the two characters in the bigram are different,
+            // simply add the second one as well
+            tmpText += outputText[i + 1];
+        } else {
+            // Otherwise, if two characters in the bigram are the same,
+            // we instead add an X (or a Q if the first was an X)
+            tmpText += (outputText[i] == 'X') ? 'Q' : 'X';
+            // Need to decrement i since the second character in this bigram now
+            // becomes the first character in the next one
+            --i;
+        }
+    }
 
-    // If the size of the input is odd, add a trailing Z
+    // Swap the contents of the original and modified strings - cheaper than assignment
+    outputText.swap(tmpText);
 
     // Loop over the input bigrams
 
