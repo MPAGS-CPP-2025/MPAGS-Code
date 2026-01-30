@@ -62,7 +62,7 @@ void PlayfairCipher::setKey(const std::string& key)
 }
 
 std::string PlayfairCipher::applyCipher(const std::string& inputText,
-                                        const CipherMode /*cipherMode*/) const
+                                        const CipherMode cipherMode) const
 {
     // Create the output string, initially a copy of the input text
     std::string outputText{inputText};
@@ -103,15 +103,42 @@ std::string PlayfairCipher::applyCipher(const std::string& inputText,
     // Swap the contents of the original and modified strings - cheaper than assignment
     outputText.swap(tmpText);
 
+    // Depending on encryption/decryption mode, set whether to increment or
+    // decrement the column/row index (modulo the grid dimension)
+    const std::size_t shift{
+        (cipherMode == CipherMode::Encrypt) ? 1u : gridSize_ - 1u};
+
     // Loop over the input bigrams
+    for (std::size_t i{0}; i < outputText.size(); i += 2) {
+        // Find the coordinates in the grid for each bigram
+        PlayfairCoords pointOne{charLookup_.at(outputText[i])};
+        PlayfairCoords pointTwo{charLookup_.at(outputText[i + 1])};
+        auto& [rowOne, columnOne]{pointOne};
+        auto& [rowTwo, columnTwo]{pointTwo};
 
-    // - Find the coordinates in the grid for each bigram
+        // Find whether the two points are on a row, a column or form a rectangle/square
+        // Then apply the appropriate rule to these coords to get new coords
+        if (rowOne == rowTwo) {
+            // Row - so increment/decrement the column indices (modulo the grid dimension)
+            columnOne = (columnOne + shift) % gridSize_;
+            columnTwo = (columnTwo + shift) % gridSize_;
 
-    // - Apply the rules to these coords to get new coords
+        } else if (columnOne == columnTwo) {
+            // Column - so increment/decrement the row indices (modulo the grid dimension)
+            rowOne = (rowOne + shift) % gridSize_;
+            rowTwo = (rowTwo + shift) % gridSize_;
 
-    // - Find the letters associated with the new coords
+        } else {
+            // Rectangle/Square - so keep the rows the same and swap the columns
+            // (NB the operation is actually the same regardless of encrypt/decrypt
+            // since applying the same operation twice gets you back to where you were)
+            std::swap(columnOne, columnTwo);
+        }
 
-    // - Make the replacements
+        // Find the letters associated with the new coords and make the replacements
+        outputText[i] = coordLookup_.at(pointOne);
+        outputText[i + 1] = coordLookup_.at(pointTwo);
+    }
 
     // Return the output text
     return outputText;
